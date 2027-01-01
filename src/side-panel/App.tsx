@@ -29,7 +29,7 @@ const SKILLS_CATEGORY: AttachCategory = {
  */
 const SLASH_COMMANDS: SlashCommand[] = [
   { command: '/status', label: 'Status', description: 'Show integration health' },
-  { command: '/context', label: 'Context', description: 'Show active xcsh context' },
+  { command: '/login status', label: 'F5 Login', description: 'Show the active F5 login profile and scope' },
   { command: '/resources', label: 'Resources', description: 'Browse current namespace' },
 ];
 
