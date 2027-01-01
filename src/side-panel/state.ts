@@ -212,11 +212,11 @@ const ABORT_INFO: Record<PanelAbortReason, AbortInfo> = {
   },
   'session-disposed': { text: 'xcsh session ended — restarting…', retryable: true, autoRecover: true },
   'token-expired': {
-    text: 'F5 XC token expired — run /context create, then retry.',
+    text: 'F5 XC token expired — run /login create, then retry.',
     retryable: false,
     autoRecover: false,
   },
-  'token-expiring': { text: 'F5 XC token is expiring — run /context create.', retryable: false, autoRecover: false },
+  'token-expiring': { text: 'F5 XC token is expiring — run /login create.', retryable: false, autoRecover: false },
   'provider-auth': {
     text: 'The configured AI provider rejected its credential.',
     retryable: false,
