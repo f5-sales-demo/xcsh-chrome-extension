@@ -144,11 +144,12 @@ describe('side-panel slash-command menu', () => {
       (el) => el.textContent ?? '',
     );
     expect(items.some((t) => /\/status/.test(t))).toBe(true);
-    expect(items.some((t) => /\/context/.test(t))).toBe(true);
+    expect(items.some((t) => /\/login status/.test(t))).toBe(true);
+    expect(items.some((t) => /\/context/.test(t))).toBe(false);
     expect(items.some((t) => /\/resources/.test(t))).toBe(true);
 
     const pick = Array.from(container.querySelectorAll<HTMLElement>('[role="menuitem"]')).find((el) =>
-      /\/status/.test(el.textContent ?? ''),
+      /\/login status/.test(el.textContent ?? ''),
     );
     await act(async () => {
       pick?.click();
@@ -158,7 +159,7 @@ describe('side-panel slash-command menu', () => {
     // as written, unlike a skill (`/name ` + args) which the Office pane prefills.
     const prompts = bus.posted.filter((m) => m.type === 'chat_request');
     expect(prompts).toHaveLength(1);
-    expect((prompts[0] as { text?: string }).text).toBe('/status');
+    expect((prompts[0] as { text?: string }).text).toBe('/login status');
     // Nothing left sitting in the editor.
     const editor = container.querySelector<HTMLElement>('[role="textbox"][aria-label="Message input"]');
     expect(editor?.textContent).toBe('');
